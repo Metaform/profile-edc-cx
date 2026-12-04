@@ -7,8 +7,8 @@ edc:
       - name: cxtck
         id: "did:web:cx-tck.edc-v.svc.cluster.local:issuer"
   issuerservice:
-    # Catena-X credentials are VCDM 1.1 JWTs (the dataspace profile requests VC1_0_JWT): the issuer must use
-    # the matching DCP profile, as it gives every credential definition the format of its profile
+    # Catena-X credentials are VCDM 1.1 JWTs (the dataspace profile requests VC1_0_JWT): the issuer must support
+    # the matching DCP profile, which the credential definitions name in their `profile`
     dcpProfile: vc11-sl2021/jwt
   identityhub:
     scopes:
