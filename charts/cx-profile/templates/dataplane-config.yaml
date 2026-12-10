@@ -22,6 +22,12 @@ metadata:
   labels:
     {{- include "jadtx.labels" . | nindent 4 }}
 data:
+  # features: the EDC extensions for SQL persistence and for the HashiCorp Vault are only loaded if their feature is
+  # selected. Without "edc.feature.persistence" the dataplane does not start, because its certificate store needs the
+  # SQL services; without "edc.feature.vault" it uses an in-memory vault.
+  edc.feature.persistence: "postgres"
+  edc.feature.vault: "hashicorp"
+
   edc.hostname: {{ include "jadtx.fqdn" (dict "svc" "dataplane" "ctx" $) | quote }}
 
   web.http.port: "8080"
@@ -43,7 +49,6 @@ data:
   edc.datasource.default.url: {{ printf "jdbc:postgresql://%s:%v/dataplane" (include "jadtx.pgHost" .) .Values.postgresql.connection.port | quote }}
   edc.datasource.default.user: "dp"
   edc.datasource.default.password: "dp"
-  edc.sql.schema.autocreate: "true"
 
   edc.iam.siglet.issuer: "siglet-issuer"
   edc.iam.siglet.jwks.url: {{ printf "http://%s:8080/keys" (include "jadtx.fqdn" (dict "svc" "siglet" "ctx" $)) | quote }}
